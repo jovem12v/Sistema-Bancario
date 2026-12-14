@@ -43,6 +43,6 @@ O código foi organizado em três arquivos principais:
 
 ## Observações
 
-Este projeto foi desenvolvido com fins educacionais, como parte da minha jornada de aprendizado em C# e programação orientada a objetos.
+Este projeto foi desenvolvido com fins educacionais, não houve nenhuma intenção de publicar algo profissional.
 
 Os dados das contas são armazenados em memória e não são persistidos após o encerramento da aplicação.
