@@ -17,7 +17,12 @@ class Program
             Console.WriteLine("    1-Logar em uma conta");
             Console.WriteLine("    2-Criar uma conta");
             Console.WriteLine("    3-Sair");
-            op2 = int.Parse(Console.ReadLine());
+            if(int.TryParse(Console.ReadLine(), out op2) == false)
+            {
+                Console.WriteLine("Digite um valor valido");
+                Console.WriteLine();
+                continue;
+            }
             if (op2 == 3)
             {
                 Console.WriteLine("Programa encerrando");
@@ -31,7 +36,12 @@ class Program
                 Console.WriteLine("Digite o nome do titular da conta");
                 nome = Console.ReadLine();
                 Console.WriteLine("Digite o id da conta");
-                id = int.Parse(Console.ReadLine());
+                if(int.TryParse(Console.ReadLine(), out id) == false)
+                {
+                    Console.WriteLine("O ID deve conter apenas números");
+                    Console.WriteLine();
+                    continue;
+                }
                 foreach (ContaBancaria c in conta.GetContasLista())
                 {
                     if (c.GetId() == id)
@@ -46,7 +56,12 @@ class Program
                 if(idexistente == false)
                 {
                     Console.WriteLine("Digite o saldo inicial da conta");
-                    saldo = decimal.Parse(Console.ReadLine());
+                    if(decimal.TryParse(Console.ReadLine(), out saldo) == false)
+                    {
+                        Console.WriteLine("Digite um valor valido");
+                        Console.WriteLine();
+                        continue;
+                    }
                     if(saldo > 0) { 
                         conta.CriarConta(nome, id, saldo);
                         Console.WriteLine("Conta criada com sucesso!!");
@@ -68,7 +83,12 @@ class Program
                     c.ExibirDados();
                 }
                 Console.WriteLine("Digite o Id da conta escolhida");
-                idDigitado = int.Parse(Console.ReadLine());
+                if (int.TryParse(Console.ReadLine(), out idDigitado) == false)
+                {
+                    Console.WriteLine("Digite um ID valido");
+                    Console.WriteLine();
+                    continue;
+                }
                 foreach (ContaBancaria c in conta.GetContasLista())
                 {
                     if (c.GetId() == idDigitado)
@@ -101,17 +121,22 @@ class Program
                     Console.WriteLine("    4-Efetuar uma trasnferencia");
                     Console.WriteLine("    5-Consultar historico de transferencias");
                     Console.WriteLine("    6-Sair");
-                    op1 = int.Parse(Console.ReadLine());
+                    if (int.TryParse(Console.ReadLine(), out op1) == false)
+                    {
+                        Console.WriteLine("Digite uma opção valida");
+                        Console.WriteLine();
+                        continue;
+                    }
                     if (op1 == 1)
                     {
                         Console.WriteLine("Digite o valor que deseja depositar");
-                        contaEscolhida.Depositar(int.Parse(Console.ReadLine()));
+                        contaEscolhida.Depositar(decimal.Parse(Console.ReadLine()));
                         Console.WriteLine("Agora o saldo disponivel na conta é " + contaEscolhida.GetSaldo());
                     }
                     if (op1 == 2)
                     {
                         Console.WriteLine("Digite o valor que deseja sacar");
-                        contaEscolhida.Sacar(int.Parse(Console.ReadLine()));
+                        contaEscolhida.Sacar(decimal.Parse(Console.ReadLine()));
                         Console.WriteLine("Agora o saldo disponivel na conta é " + contaEscolhida.GetSaldo());
                         Console.WriteLine("======================");                    
                     }
@@ -126,13 +151,23 @@ class Program
                         int contafimid;
                         decimal valorTrans;
                         Console.WriteLine("Digite o id da conta que deseja fazer a transferencia");
-                        contafimid = int.Parse(Console.ReadLine());
+                        if(int.TryParse(Console.ReadLine(), out contafimid) == false)
+                        {
+                            Console.WriteLine("Digite um ID valido");
+                            Console.WriteLine();
+                            continue;
+                        }
                         foreach (ContaBancaria c in conta.GetContasLista())
                         {
                             if (contafimid == c.GetId())
                             {
                                 Console.WriteLine("Digte o valor da transferencia ");
-                                valorTrans = decimal.Parse(Console.ReadLine());
+                                if(decimal.TryParse(Console.ReadLine(), out valorTrans) == false)
+                                {
+                                    Console.WriteLine("Digite um valor para transferencia valido");
+                                    Console.WriteLine();
+                                    continue;
+                                }
                                 if (valorTrans <= contaEscolhida.GetSaldo() && valorTrans > 0)
                                 {
                                     contaEscolhida.TransferirConta(c, valorTrans);
