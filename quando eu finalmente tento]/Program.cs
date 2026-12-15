@@ -27,7 +27,7 @@ class Program
             {
                 string nome;
                 int id;
-                double saldo;
+                decimal saldo;
                 Console.WriteLine("Digite o nome do titular da conta");
                 nome = Console.ReadLine();
                 Console.WriteLine("Digite o id da conta");
@@ -46,7 +46,7 @@ class Program
                 if(idexistente == false)
                 {
                     Console.WriteLine("Digite o saldo inicial da conta");
-                    saldo = double.Parse(Console.ReadLine());
+                    saldo = decimal.Parse(Console.ReadLine());
                     if(saldo > 0) { 
                         conta.CriarConta(nome, id, saldo);
                         Console.WriteLine("Conta criada com sucesso!!");
@@ -124,7 +124,7 @@ class Program
                     {
                         foi = false;
                         int contafimid;
-                        double valorTrans;
+                        decimal valorTrans;
                         Console.WriteLine("Digite o id da conta que deseja fazer a transferencia");
                         contafimid = int.Parse(Console.ReadLine());
                         foreach (ContaBancaria c in conta.GetContasLista())
@@ -132,10 +132,10 @@ class Program
                             if (contafimid == c.GetId())
                             {
                                 Console.WriteLine("Digte o valor da transferencia ");
-                                valorTrans = double.Parse(Console.ReadLine());
+                                valorTrans = decimal.Parse(Console.ReadLine());
                                 if (valorTrans <= contaEscolhida.GetSaldo() && valorTrans > 0)
                                 {
-                                    contaEscolhida.TransferirConta(contaEscolhida, valorTrans);
+                                    contaEscolhida.TransferirConta(c, valorTrans);
                                     Console.WriteLine("======================");
                                 }
                                 else

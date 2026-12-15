@@ -7,7 +7,7 @@ namespace sei_la
     class Contas
     {
         private List<ContaBancaria> contasLista = new List<ContaBancaria>();
-        public void CriarConta(string nome, int Id, double saldo)
+        public void CriarConta(string nome, int Id, decimal saldo)
         {
             ContaBancaria conta = new ContaBancaria(nome, Id);
             conta.SetSaldo(saldo);
